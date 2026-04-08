@@ -1,0 +1,48 @@
+import re
+from discord import Message
+
+async def send_split_message(self, response: str, message: Message, has_followed_up=False):
+    is_interaction = hasattr(message, "followup")
+
+    async def send_chunk(content: str):
+        nonlocal has_followed_up
+        if is_interaction and not has_followed_up:
+            await message.followup.send(content)
+            has_followed_up = True
+        else:
+            await message.channel.send(content)
+
+    char_limit = 1900
+    if len(response) > char_limit:
+        is_code_block = False
+        parts = response.split("```")
+
+        for i in range(len(parts)):
+            if is_code_block:
+                code_block_chunks = [parts[i][j:j+char_limit] for j in range(0, len(parts[i]), char_limit)]
+                for chunk in code_block_chunks:
+                    await send_chunk(f"```{chunk}```")
+                is_code_block = False
+            else:
+                non_code_chunks = [parts[i][j:j+char_limit] for j in range(0, len(parts[i]), char_limit)]
+                for chunk in non_code_chunks:
+                    await send_chunk(chunk)
+                is_code_block = True
+    else:
+        await send_chunk(response)
+
+    return has_followed_up
+
+
+async def send_response_with_images(self, response: dict, message: Message):
+    response_content = response.get("content")
+    response_images = response.get("images")
+
+    split_message_text = re.split(r'\[Image of.*?\]', response_content)
+
+    for i in range(len(split_message_text)):
+        if split_message_text[i].strip():
+            await send_split_message(self, split_message_text[i].strip(), message, has_followed_up=True)
+
+        if response_images and i < len(response_images):
+            await send_split_message(self, response_images[i].strip(), message, has_followed_up=True)

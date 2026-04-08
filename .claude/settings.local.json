@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(wc:*)",
+      "Bash(python -c ':*)",
+      "Bash(ls /c/workspace/discord-ai-bots/gemini-bot/.venv/Scripts/python*)",
+      "Bash(ls /c/workspace/discord-ai-bots/gemini-bot/.venv/bin/python*)",
+      "Bash(ls /c/workspace/discord-ai-bots/gpt-bot/.venv/Scripts/python*)",
+      "Bash(ls /c/workspace/discord-ai-bots/gpt-bot/.venv/bin/python*)",
+      "Bash(.venv/Scripts/python.exe -c ':*)",
+      "Bash(timeout 5 .venv/Scripts/python.exe -c ':*)",
+      "Bash(timeout 12 .venv/Scripts/python.exe main.py)",
+      "Bash(mv AutoLogin.py auto_login.py)",
+      "Bash(mv AutoLoginTest.py auto_login_test.py)",
+      "Bash(.venv/Scripts/python.exe -c \"from src.aclient import discordClient; print\\('gemini-bot aclient OK'\\)\")",
+      "Bash(.venv/Scripts/python.exe:*)"
+    ]
+  }
+}
